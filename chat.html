@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat Memories 💬</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #3b306b, #0a0a20 80%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: #fff; 
+    text-shadow: 0 0 12px #f97316, 0 0 30px #a855f7; 
+    margin: 25px 0 10px 0;
+    font-size: 2.2em;
+    text-align: center;
+}
+
+.main-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px; 
+    position: relative;
+    padding: 10px;
+    width: 100%;
+}
+
+.book-container {
+    width: 300px;
+    height: 450px; 
+    position: relative;
+    z-index: 10;
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    border: 5px solid #fff;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.55);
+    background: #2a2a4a;
+    overflow-y: auto; 
+    transition: opacity 0.4s ease;
+    opacity: 0;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.page.active { opacity: 1; z-index: 100; }
+
+.page img {
+    width: 100%;
+    border-radius: 12px;
+    pointer-events: none;
+}
+
+.page video {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.heart-btn {
+    font-size: 35px;
+    cursor: pointer;
+    user-select: none;
+    animation: heartBeat 1.5s infinite;
+    filter: drop-shadow(0 0 8px #ff80c0);
+    transition: transform 0.2s;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+#note-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 5000;
+    justify-content: center;
+    align-items: center;
+}
+
+.note-box {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    padding: 30px;
+    border-radius: 30px;
+    width: 80%;
+    max-width: 300px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    animation: zoomIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.note-box h2 {
+    font-family: 'Pacifico', cursive;
+    color: #ff80c0;
+    margin-top: 0;
+}
+
+.note-box p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #fff;
+    opacity: 1;
+}
+
+.close-note {
+    margin-top: 15px;
+    background: linear-gradient(45deg, #ff80c0, #a855f7);
+    border: none;
+    padding: 10px 25px;
+    color: white;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.memory-text {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 16px;
+    font-style: italic;
+    color: #ffeded;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="tikk.mp3" type="audio/mpeg">
+</audio>
+
+<h1>Some Chat Memories of 2025🤍</h1>
+
+<div class="main-wrapper">
+    <div class="heart-btn" onclick="openNote()">💜</div>
+    <div class="book-container" id="bookContainer">
+        <div class="page active"><img src="c.jpg"></div>
+        <div class="page"><img src="d.jpg"></div>
+        <div class="page"><img src="bir.jpeg"></div>
+        <div class="page"><img src="th.jpeg"></div>
+        <div class="page"><img src="q.jpeg"></div>
+        <div class="page"><img src="s.jpeg"></div>
+        <div class="page"><img src="w.jpeg"></div>
+        <div class="page"><img src="m.jpeg"></div>
+        <div class="page"><img src="sss.jpeg"></div>
+        <div class="page">
+            <video id="memVideo" controls playsinline>
+                <source src="vi.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+    <div class="heart-btn" onclick="openNote()">💜</div>
+</div>
+
+<div id="memoryText" class="memory-text"></div>
+
+<div id="note-overlay">
+    <div class="note-box">
+        <h2>A Little Note...</h2>
+        <p id="note-content">To my most precious one, every chat with you is a memory I treasure. 🤍</p>
+        <button class="close-note" onclick="closeNote()">Close 🌸</button>
+    </div>
+</div>
+
+<script>
+const music = document.getElementById('bgMusic');
+
+function syncMusic() {
+    const saved = sessionStorage.getItem('sessionMusicTime');
+    if(saved) music.currentTime = parseFloat(saved);
+    
+    music.play().catch(() => {
+        document.body.addEventListener('click', () => {
+            music.play();
+        }, { once: true });
+    });
+}
+
+// Check if Chat page was refreshed
+if (performance.navigation.type === 1) {
+    sessionStorage.removeItem('sessionMusicTime');
+}
+
+setInterval(() => {
+    if (!music.paused) {
+        sessionStorage.setItem('sessionMusicTime', music.currentTime);
+    }
+}, 500);
+
+document.addEventListener('DOMContentLoaded', () => {
+    syncMusic();
+    const pages = document.querySelectorAll('.page');
+    let currentIndex = 0;
+
+    document.getElementById('bookContainer').addEventListener('click', () => {
+        pages[currentIndex].classList.remove('active');
+        currentIndex = (currentIndex + 1) % pages.length;
+        pages[currentIndex].classList.add('active');
+        
+        if (currentIndex === pages.length - 1) {
+            music.volume = 0.2;
+        } else {
+            music.volume = 1.0;
+        }
+    });
+});
+
+function openNote() { document.getElementById('note-overlay').style.display = 'flex'; }
+function closeNote() { document.getElementById('note-overlay').style.display = 'none'; }
+</script>
+</body>
+</html>

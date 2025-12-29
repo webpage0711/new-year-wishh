@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For my most precious Zaiba 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:radial-gradient(circle at top,#3b306b,#0a0a20 80%);
+  color:#fff;
+  overflow-x: hidden;
+  overflow-y: auto; 
+  touch-action: auto; 
+}
+
+#fg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 20%,#fee2e2,transparent),
+    radial-gradient(1px 1px at 80% 50%,#f5e9ff,transparent),
+    radial-gradient(2px 2px at 50% 90%,#f5d0fe,transparent),
+    radial-gradient(1px 1px at 30% 60%,#fef3c7,transparent),
+    radial-gradient(1.5px 1.5px at 70% 10%,#ec4899,transparent);
+  animation:twinkle 8s infinite alternate;
+  pointer-events:none;
+  z-index: 0;
+}
+@keyframes twinkle{to{opacity:.3}}
+
+.page{
+  width:100vw;
+  min-height: 100vh;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:60px 20px; 
+  backdrop-filter:blur(10px);
+  animation:slideIn .8s ease both;
+  position: relative;
+  z-index: 2;
+}
+.page.active{display:flex}
+
+@keyframes slideIn{
+  from{opacity:0;transform:translateY(60px) scale(.9)}
+  to{opacity:1;transform:none}
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1001;
+}
+
+.side-video {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 3px solid #fef3c7;
+}
+
+h1{
+  font-family:'Pacifico',cursive;
+  text-shadow:0 0 12px #f97316,0 0 30px #a855f7;
+  margin: 0;
+  font-size: 2.2em;
+  text-align:center;
+}
+
+.book-container{
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(15px);
+  border-radius:40px;
+  padding:35px;
+  border:4px solid #ffeded;
+  width: fit-content;      
+  min-width: 300px;        
+  max-width: 92%;          
+  z-index: 1000;
+  text-align: center;
+  margin-bottom: 25px;
+  word-wrap: break-word;   
+}
+
+button{
+  margin-top:10px;
+  margin-bottom: 30px;
+  padding:15px 45px;
+  border:none;
+  border-radius:60px;
+  background:linear-gradient(45deg,#ff80c0,#a855f7);
+  color:#fff;
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 0 10px rgba(255,128,192,1),0 0 30px rgba(168,85,247,.9);
+  position: relative;
+  z-index: 2000;
+  flex-shrink: 0;
+}
+
+.sticker-video{
+  width:180px;
+  border-radius:25px;
+  border:6px solid #fef3c7;
+  box-shadow:0 0 40px rgba(255,255,255,.8);
+  margin-bottom: 25px;
+}
+
+.interactive-zone {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; 
+  z-index: 500;
+  overflow: hidden;
+}
+
+.falling-item {
+  position: absolute;
+  top: -50px;
+  cursor: pointer;
+  pointer-events: auto; 
+  user-select: none;
+  animation: fallDown linear forwards;
+}
+
+@keyframes fallDown { to { transform: translateY(110vh) rotate(360deg); } }
+
+#secret-msg {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(10, 10, 32, 0.95);
+  padding: 30px;
+  border-radius: 30px;
+  border: 2px solid #ff80c0;
+  z-index: 3000;
+  text-align: center;
+  box-shadow: 0 0 50px rgba(168, 85, 247, 0.5);
+  width: 80%;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="tikk.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fg-canvas"></canvas>
+
+<div class="page active" id="p1">
+  <h1>Hey cutie, My love, My Zaiba 💜</h1>
+  <video class="sticker-video" autoplay loop muted playsinline>
+    <source src="d.mp4" type="video/mp4">
+  </video>
+  <p>I want to wish you a very Happy New Year 🤍<br>Click to open your surprise.</p>
+  <button onclick="go(2)">Open ✨</button>
+</div>
+
+<div class="page" id="p2">
+  <div id="wish-zone" class="interactive-zone"></div>
+  <div class="header-row">
+    <video class="side-video" autoplay loop muted playsinline><source src="s.mp4" type="video/mp4"></video>
+    <h1>New Year 2026 Wishes For my jaan Zaiba🎀</h1>
+    <video class="side-video" autoplay loop muted playsinline><source src="ss.mp4" type="video/mp4"></video>
+  </div>
+  <div class="book-container">
+    <p>As the new year is here, I want to wish you a brand Happy New Year 🎉🎉⭐ᆞHᆞმᆞᑭᆞᑭᆞჄᆞ⭐ ᆞՈᆞᗴᆞധᆞ ⭐ ᆞƳᆞᗴᆞმᆞɌᆞ⭐ to my penguain🐧, my skoon, my everythingg🥳🥳😘I am blessed and so happy to go with you in 2026 .🥹I have tried my best to wish you this year in good way as much as i can...🥰🥰🥰Let's make this year more and more beautiful by making more memories and by enjoying it as much as we can..☺️<br>
+    I hope this year will be full of happiness for you.🫠❤️❤️❤️May your heart be full of happiness and your mind stay in peace in this year🫶🫶❤️❤️May your dreams come true in this year and Allah listen your all prays😘😘😘May you get aloottttttt of hapiness in this year and alooottt of loveee as you deserve to be lloved😘😘❤️❤️❤️ Of course i will love you more than previous year as my love for you increase day by day..😘😘😘🫀🫀I loves you less than yesterday but more than tomorrown🫀🫀💕I want this year to be the one where all your silent prayers are answered❤️❤️❤️I hope you find the strength to let go of anything that no longer serves your peace and the courage to chase the dreams you’ve been too afraid to whisper out loud.🥰🥰🥰You are my soul, my peace ,my  jaan, my skoon and my entire world. 🌍💍 I want to be right by your side this year, the year after and every single year ahead until my very last breath. 🫠🫠🫠 You are my forever and my always.😌😌😘😘😘</p><br>
+تم میری دعاؤں کا حاصل ہو🕊️میری خاموشیوں کا جواب ہو🌙
+
+میرے دل کا سکون، میری روح کا قرار ہو💫
+
+تم وہ احساس ہو جو لفظوں سے بیان نہیں ہوتا🥹💌
+
+🌷 تم مسکراہو تو دل کو چین آتا ہے🥀
+
+تم ناراض ہو تو دنیا سنسان لگتی ہے💭
+
+تمہاری موجودگی سے ہی زندگی حسین لگتی ہے💗
+
+🫶🏻💋
+
+تم وہ خواب ہو،
+
+جو نیندوں کو میٹھا بنا دے💤🌙
+
+اور وہ حقیقت ہو،
+
+جو زندگی کو مکمل کر دے🫀🌈
+
+🌸🕊️میری ہر دھڑکن تمہارے نام لکھی ہے💌
+
+میری ہر دعا تمہارے لیے مانگی گئی ہے🤍
+
+تم بس رہو خوش — یہی میری سب سے بڑی خواہش ہے💫🥹<br>
+    <p>I know I overthink… 🥹✨
+    I know I over-love 🌸
+    I know I am over-possesive 🫀
+    And yes… I even get angry sometimes🥹🫂🌍<br>
+    But all of this—
+    every mood swing, every emotion 🫠🤧every little piece of me 🦋💞It’s only for you 💗🖇️<br>
+    Because you’re not just a part of my life 💘🌷
+    You are the most important piece of my heart 🩵👀.You matter to me more than you’ll ever understand 😘💫You are the most special person of my life 🥹🌸I feel so lucky to call you mine<br>
+    PoV 🩷<br>
+    A beautiful ALLAH’s gift 🥺🫀<br>
+    From<br>
+    A loyal and caring bestie 🫂🤌🏻<br>
+    I just want to hug my favorite girl like this… <3 🫂💫✨😘<br>
+    دن سب کچھ کھونے کے بعد ملی ہو تم،<br>
+    اب تمہیں کھونے کی ہمت نہیں میری جان 🥹🖤<br>
+    You are my happiness 💗I want you forever in my life 🖇️🥰<br>
+    Because…<br>
+    زندگی حسین ہے جب تو میرے نال ہے 🔐💞<br>
+    11:11 ✨
+    My sister 🫠<br>
+    My soul 🤍<br>
+    This is not just a bond, it is a blessing I would choose a thousand times 😩🦋<br>
+    Because you are my peace😌<br>
+    my home 🌍🌸<br>
+    my happiness 😍😌<br>
+    سال بدلتے گئے،<br>
+    لوگ آتے گئے، جاتے گئے…<br>
+    لیکن تو 🫵<br>
+    ہمیشہ میرے ساتھ رہی 🥺<br>
+    Again happy new year my loveee😘😘
+    My everything 🥹💗<br>
+    And here is 365 times love you for each day😘<br>
+    I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 I love you meri jaan zaiba❤️😘 <br>❤️</p>
+  </div>
+  <button onclick="go(3)">Continue 💖</button>
+</div>
+
+<div class="page" id="p3">
+  <div id="heart-zone" class="interactive-zone"></div>
+  <h1>Just for You 💫</h1>
+  <video id="voiceVideo" class="sticker-video" loop playsinline>
+    <source src="z.mp4" type="video/mp4">
+  </video>
+  <p style="margin-top:15px;">Tap the falling hearts! 💜</p>
+  <button onclick="go(4)">Next 🌸</button>
+</div>
+
+<div class="page" id="p4">
+  <div style="position: absolute; top: 30px; right: 25px; z-index: 2000;">
+    <div onclick="showSecret()" style="font-size: 28px; cursor: pointer;">💜</div>
+  </div>
+  <h1>Some moments of 2025 🌸</h1>
+  <video class="sticker-video" autoplay loop muted playsinline><source src="b.mp4" type="video/mp4"></video>
+  <div class="book-container">
+    <p>Let me talk about 2025... 2025 ki shuratt tu bht ajeeb hui thi tum aik tu bemar thi or isi wajha sy zyada btt e nhi huti thi hmari, dosra hamri aik dafa bhs hu gai thi thori c...birthday ki wajha sy or teesra mujye tumhary bgair college jana para tha😬😬wo din udaas sy thy😐 khair mujye yad hai jab tum college ai this first day tum bemari sy uth k ai thi or tum ayse nidhall c feell hu rhi dekh k mujye burah bhi lag raha tha..par mai un chuttion mai tumhain bht zyada miss kia tha tu achaa lag rha tha k tum aii🫠usk bad younhi normal din guzry phir hamara culture day aya or ham kush thy k kuch tu acha hu rhaa acha time guzar jaye gaa..or Allhamdullilah bht acha guzra time..or mai first time tumhain kiss bhi ki🫠🫠even wo itni achy sy ni hui thi parr wo dinn bhtt acha tha achi memories bani thi🫠 phir usk bad phir normal days..Eid ai or hm dono k dress same thyy..or ye hmari rees hui thi hmesha ki trha dress or shoes same same thy🤭😍or meri eidiii ufff mai usdinnn itniiiii zyada khush thi mujye lagta 2025 kaa wo waala dinn mai pata ni itniiii zyada wali khush hu gai thi k mujye ayse lag rha tha mery andar ju khushii wo bahirr sae sy ni ah rhi🤭🫠🫀matlab mery action meri khushi ko express ni kr pa rhy thy🫠🫠or wo bhi ham dono ny chup kr e soch thi🤭🤭bass tum hmesha ki trha mery sy phly kr gaii...🤭🤭phir garmio ki chuttion mai mujye yad mai tumhainn bhtttt zyaadaaa wala miss kia tha ufff🙃parr milny ka koi moka nii thi😐ham dono ny us dafa bht zyada kia tha miss aik dosy koo🙃🙃laraian bhi hui bht bari in chuttion mai unka zikar ni krti mai🫢🥴😬😬but Allhamdullilah har larai k bad hamara bond or mazboot huta gya🫠🫠❤️❤️or bas paper e deny jaty thy ham orr last paper wala din kesy bhollaa jaa sktaa haiii🫠😍27 aug 2025😍🫠or ju wish apny kia tha mujye meri birthday pyy wo dinn tumne bhtt khas bana dia tha meraa bakio ny bhi parr ju tumne wish kia tha bhtttt zyada wala acha thaa🫀❤️🫀or mera gift wo bhi tumnee bhhhtt zyada achy wala dia tha🫀🫠phir jab chuttian khtam hui tu first day mujye apna yad haii Allhamdullilah bhtt achaa tha first time itnaa close hu k bethy thy ham🫠🫠🫠ham dono e thy or hamne sara din hath e pakr k bethy rhy thy🤭🫠🫀or first time hamne itni dair hath paka or aik dosry k itnaa pass thy itni dairr🫠🫠🫀phir Alhamdullilah 6 semester bhtttt achaa guzraa as you know verrrryyyy welllll..hehehe😍😍🫠🫠har din ydd mujye wo timee bhtt acha thaaa itnyy skooon walaaa🫠🫠🫠or last dayy bhii😍🫠time thora tha but Allhamdullilah❤️❤️🫀🫀or bht achi memories bnai hamne😘😘ye sara tu ni parr kuch kuch bht kmm keh lu pichly sall ki highlites hain🤭baki burah time bhi tha let's don't remeber this time🙃</p>
+    <p>previous year mai choty choty bht sy ayse moments hain ju bht khas hai mer liye🫠🫠tumhara mera mood set krna🫠, meri fikar krna jab mai bemar thi🫀🫠br br msg kr k pochna jab mujye kuch burah lg jata tha meri us condition ko hath pakr k control krna🫠🫠kudh hurt huty huyr bhi mujye mnana❤️mery mood ko sae krny ki har mumkin koshish krna🫠🫠mujye time dena🫠meri har choti sy chhoti bt ko smjhna🫀🫀mujye special feel krwana🥹🫠tumhara eye contact🫠😍mujye roty huye galy sy laga k chup krwana🥹🫀hug krna🫠kiss krna❤️🫀skoon dena❤️🫠apni closness sy😍mery liye efforts krna❤️kudh ko aik time mai peechy rkh k mera sochna🥹🫀mujye attention dena🫀🥹meryy sy ghntoon batain karna🫀🥰ye mery liyee bht bari batain hain🫠🫠ju ju mera bhtt acha time guzra pichly saal ka usmai tumhara e hath hai meri jann🥹😘mai hmesha tumhain apny sath chahti hun🫠meri e rehnaa har saalll mery akhri dam tak🫠🫀tumhari ye batain mujye tumse or zyada muhabbat krny py majbore kr deti hain🫀<br>Thank you for being best part of my life♥💘<br>
+for always being my side🫠🫀<br>
+for always supporting me and understanding me🫠<br>
+for becoming the person with whom life feel less heavy🥹🫠<br>
+for becoming my safe place🫠🫀<br>
+thank you for caring about me🫠🫀<br>
+and sorry if hurt you intestinally or unintentionally🙃<br>MERI DUNIYAA 🌍<br>
+ MERA PIYAR 🫂<br>
+ MERI ZINDAGI 💗<br>
+ MERE SHAHZADI 👑<br>
+ MERA SUKOON 🦋🧸<br>
+ MERE DIL KI DHADKAN ❤️🥹<br>
+ MERI JAAN KA TUKRA 😘😘<br>
+I LOVE YOU SOO VERY MUCH MERI JAAN ❣️🦋<br>
+YOU ARE THE FIRST AND INSHALLAH LAST Girl OF MY LIFE TO WHOM I LOVE THE MOST.🌍🫂🔐💗<br> I CAN'T IMAGINE TO LIVE WITHOUT YOU. 🕊️🥹👑<br> PLEASE DON'T LEAVE ME JUST STAY WITH ME FOREVER. 🥺🥹🫂🔐</p>
+  </div>
+  <a href="chat.html"><button>Open Chat Memories 💌</button></a>
+</div>
+
+<div id="secret-msg">
+    <h2 style="font-family:'Pacifico'; color:#ff80c0;">A Secret Note...</h2>
+    <p>To my most precious one, you are the best part of my year. Forever and always. 🤍</p>
+    <button onclick="closeSecret()">Close 🌸</button>
+</div>
+
+<script>
+const music = document.getElementById('bgMusic');
+let itemInterval;
+
+// MUSIC LOGIC:
+// 1. If page is refreshed, reset to 0.
+// 2. Otherwise, save progress to session.
+if (performance.navigation.type === 1) {
+    sessionStorage.removeItem('sessionMusicTime');
+}
+
+setInterval(() => {
+  if (!music.paused) {
+    sessionStorage.setItem('sessionMusicTime', music.currentTime);
+  }
+}, 500);
+
+function go(n){
+  if (music.paused) {
+    const saved = sessionStorage.getItem('sessionMusicTime');
+    if(saved) music.currentTime = parseFloat(saved);
+    music.play().catch(() => {});
+  }
+  const v = document.getElementById('voiceVideo');
+
+  if (n === 3) {
+    music.volume = 0.2;
+    music.playbackRate = 0.75; 
+    if(v) {
+        v.currentTime = 0;
+        v.play().catch(() => {});
+    }
+  } else {
+    music.volume = 1.0;
+    music.playbackRate = 1.0;
+    if(v) v.pause();
+  }
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+
+  clearInterval(itemInterval);
+  document.getElementById('wish-zone').innerHTML = '';
+  document.getElementById('heart-zone').innerHTML = '';
+
+  if(n===2) startFallingItems('wish-zone', ['*'], ['Happiness 🌈', 'Peace 🕊️', 'Success 🏆', 'Smiles 😊', 'Health 🍎']);
+  if(n===3) startFallingItems('heart-zone', ['💜','❤️','🩷'], ['You are my faviourit girl❤️','You are my everything😊','You are my soulmate🌈']);
+  if(n===4) confetti();
+}
+
+function startFallingItems(zoneId, icons, messages) {
+  const zone = document.getElementById(zoneId);
+  itemInterval = setInterval(() => {
+    const item = document.createElement('div');
+    item.className = 'falling-item';
+    item.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+    item.style.left = Math.random() * 85 + 5 + 'vw';
+    item.style.fontSize = (Math.random() * 10 + 30) + 'px';
+    item.style.animationDuration = (Math.random() * 2 + 3) + 's';
+    
+    const popAction = (e) => {
+      e.preventDefault();
+      const x = e.clientX || (e.touches ? e.touches[0].clientX : 0);
+      const y = e.clientY || (e.touches ? e.touches[0].clientY : 0);
+      createPopText(zoneId, x, y, messages[Math.floor(Math.random() * messages.length)]);
+      item.remove();
+    };
+
+    item.addEventListener('mousedown', popAction);
+    item.addEventListener('touchstart', popAction);
+    zone.appendChild(item);
+    setTimeout(() => { if(item.parentElement) item.remove(); }, 5000);
+  }, 700);
+}
+
+function createPopText(zoneId, x, y, msg) {
+  const txt = document.createElement('div');
+  txt.style.position = 'absolute';
+  txt.style.color = zoneId === 'wish-zone' ? '#fef3c7' : '#ff80c0';
+  txt.style.fontWeight = '700';
+  txt.style.fontSize = '1.2rem';
+  txt.style.left = x + 'px';
+  txt.style.top = y + 'px';
+  txt.style.pointerEvents = 'none';
+  txt.innerText = msg;
+  txt.style.animation = 'popOut 1.2s ease-out forwards';
+  txt.style.textShadow = '0 0 10px rgba(0,0,0,0.5)';
+  document.getElementById(zoneId).appendChild(txt);
+  setTimeout(() => txt.remove(), 1200);
+}
+
+function showSecret() { document.getElementById('secret-msg').style.display = 'block'; }
+function closeSecret() { document.getElementById('secret-msg').style.display = 'none'; }
+
+function confetti(){
+  const p=document.getElementById('p4');
+  for(let i=0;i<40;i++){
+    const c=document.createElement('div');
+    c.style.position='absolute';
+    c.style.width='10px'; c.style.height='10px';
+    c.style.background=['#ff80c0','#a855f7','#fef3c7'][Math.floor(Math.random()*3)];
+    c.style.left=Math.random()*100+'vw';
+    c.style.top='-10px';
+    c.style.borderRadius='50%';
+    c.style.animation=`fallDown ${Math.random()*3+2}s linear infinite`;
+    p.appendChild(c);
+  }
+}
+
+const canvas = document.getElementById('fg-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.addEventListener('resize', resize);
+resize();
+
+class Particle {
+  constructor(x, y, color) {
+    this.x = x; this.y = y; this.color = color;
+    this.velocity = { x: (Math.random() - 0.5) * 8, y: (Math.random() - 0.5) * 8 };
+    this.alpha = 1; this.friction = 0.95;
+  }
+  update() {
+    this.velocity.x *= this.friction; this.velocity.y *= this.friction;
+    this.velocity.y += 0.05; this.x += this.velocity.x; this.y += this.velocity.y;
+    this.alpha -= 0.01;
+  }
+  draw() {
+    ctx.globalAlpha = this.alpha;
+    ctx.beginPath(); ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+    ctx.fillStyle = this.color; ctx.fill();
+  }
+}
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (Math.random() < 0.05) {
+    const color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * (canvas.height / 2);
+    for (let i = 0; i < 30; i++) particles.push(new Particle(x, y, color));
+  }
+  particles.forEach((p, i) => {
+    if (p.alpha <= 0) particles.splice(i, 1);
+    else { p.update(); p.draw(); }
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
